@@ -234,7 +234,7 @@ Item {
     modal: true
     font: Theme.defaultFont
     standardButtons: Dialog.Ok | Dialog.Cancel
-    title: qsTr("OSRM routing settings")
+    title: qsTr("OSRM Routing Settings")
     x: (mainWindow.width - width) / 2
     y: (mainWindow.height - height) / 2
     width: mainWindow.width * 0.8
@@ -338,6 +338,18 @@ Item {
             mainWindow.displayToast(qsTr("Removed URL"));
           }
         }
+      }
+
+      Label {
+        Layout.fillWidth: true
+        Layout.topMargin: 10
+        Layout.bottomMargin: 10
+        font: Theme.defaultFont
+        color: Theme.secondaryTextColor
+        wrapMode: Text.WordWrap
+        text: qsTr("OSRM is an open source routing engine for shortest paths in road networks. To know more about it, <a href=\"https://project-osrm.org/\">visit its website</a>.")
+
+        onLinkActivated: link => { Qt.openUrlExternally(link); }
       }
     }
 
